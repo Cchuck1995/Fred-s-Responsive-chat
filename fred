@@ -1,0 +1,57 @@
+def intro():
+    print("\nWelcome to Fred's Choose-Your-Own Adventure!")
+    print("Meet Fred: he's outgoing, confident, athletic, tall... but afraid of heights.")
+    print("Fred is chilling at home, watching ESPN, just before heading to his little cousin's birthday party.\n")
+
+def decision_one():
+    print("Suddenly, Fred's friend calls and invites him to go rock climbing and ziplining.")
+    choice1 = input("Should Fred accept the invitation to go rock climbing and ziplining? (yes/no): ").strip().lower()
+    
+    while choice1 not in ["yes", "no"]:
+        choice1 = input("Please enter 'yes' or 'no': ").strip().lower()
+    
+    return choice1
+
+def decision_two():
+    print("\nLater, Fred gets super hungry but he's also running late.")
+    print("He's debating whether to stop at McDonald's or just head to the event and hope there's food.")
+    choice2 = input("Should Fred stop at McDonald's? (yes/no): ").strip().lower()
+
+    while choice2 not in ["yes", "no"]:
+        choice2 = input("Please enter 'yes' or 'no': ").strip().lower()
+
+    return choice2
+
+def ending(choice1, choice2):
+    print("\n--- FINAL OUTCOME ---")
+    if choice1 == "yes" and choice2 == "yes":
+        print("Fred went rock climbing and ziplining with his friends.")
+        print("He had a blast and maybe even started overcoming his fear of heights!")
+        print("But... he arrived late and had to rely on a friend to cover his food. Worth it?")
+    
+    elif choice1 == "no" and choice2 == "no":
+        print("Fred decided to skip the adventure and go to his little cousin's birthday party.")
+        print("He made it on time, enjoyed some delicious food, and saved money.")
+        print("A wholesome, wallet-friendly day!")
+
+    else:
+        print("Fred made a mix of choices.")
+        if choice1 == "yes":
+            print("He chose the adventure, conquered some fears...")
+        else:
+            print("He prioritized family and went to the birthday party...")
+
+        if choice2 == "yes":
+            print("...and satisfied his hunger by spending his last bit of cash at McDonald's.")
+        else:
+            print("...and got lucky—there was food waiting at the event!")
+
+def play():
+    intro()
+    choice1 = decision_one()
+    choice2 = decision_two()
+    ending(choice1, choice2)
+
+# Run the chatbot
+if __name__ == "__main__":
+    play()
